@@ -1,0 +1,30 @@
+name: Ambil foto LMS
+on:
+  push:
+    paths: [images.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh foto yang belum ada
+        run: |
+          mkdir -p img
+          grep -v '^#' images.txt | while read -r name url; do
+            [ -z "$name" ] && continue
+            if [ ! -s "img/$name.jpg" ]; then
+              curl -fsSL "$url" -o "img/$name.jpg"
+              echo "diunduh: $name"
+            fi
+          done
+          ls -la img
+      - name: Simpan ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img
+          git diff --cached --quiet || git commit -m "Tambah foto LMS"
+          git push
