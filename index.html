@@ -234,6 +234,25 @@
   .tema-grp{grid-column:1/-1;font-size:13px;font-weight:700;letter-spacing:.02em;margin:14px 0 2px}
   .tema-grp:first-child{margin-top:0}
   #catGrid{align-items:start}
+  .plan-sub{color:var(--muted);font-size:15px;margin-top:6px;max-width:70ch}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;align-items:stretch}
+  .plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column}
+  .plan.hot{border:2px solid var(--forest);box-shadow:0 18px 40px -26px rgba(31,110,78,.55)}
+  .plan-tag{position:absolute;top:-12px;left:20px;background:var(--forest);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .plan-tag.soft{background:#D9A62E;color:#13213F}
+  .plan-name{font-weight:600;font-size:15px;color:var(--muted)}
+  .plan-price{font-size:28px;font-weight:700;margin-top:6px;color:var(--ink)}
+  .plan-price small{font-size:14px;font-weight:400;color:var(--muted)}
+  .plan-desc{font-size:14px;color:var(--muted);margin-top:6px}
+  .plan ul{list-style:none;padding:0;margin:16px 0 20px;flex:1}
+  .plan li{position:relative;padding:6px 0 6px 24px;font-size:14px;line-height:1.5}
+  .plan li::before{content:"✓";position:absolute;left:2px;top:6px;color:var(--forest);font-weight:700}
+  .plan .btn{width:100%;justify-content:center}
+  .plan-note{font-size:13px;color:var(--muted);margin-top:14px}
+  .memnote{font-size:13.5px;background:#EAF3EE;border-radius:10px;padding:10px 12px;margin:-6px 0 18px;color:var(--ink)}
+  .memnote a{color:var(--forest);font-weight:600}
+  .merr{color:#B3261E;font-size:13px;margin:-6px 0 10px;min-height:0}
+  @media (max-width:900px){.plans{grid-template-columns:1fr;gap:22px}}
   .ccard{cursor:pointer}
   .ctoggle{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:0;border:0;background:none;font:600 13.5px inherit;font-family:inherit;color:var(--acc,#1F6E4E);cursor:pointer}
   .ctoggle svg{transition:transform .25s}
@@ -884,7 +903,7 @@
       <div class="hub-card" style="--acc:#1F6E4E" onclick="go('pelatihan')">
         <div class="hc-img"><img src="/img/kelas.jpg" alt="" loading="lazy"></div>
         <div class="hc-body"><div class="hc-top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1 2 2 5 2s5-1 5-2v-5"/></svg></div><span class="hc-num">01</span></div>
-        <h3>Industrial Learning Center <span class="hc-tag">Mulai gratis</span></h3>
+        <h3>Industrial Learning Center <span class="hc-tag">Pertemuan 1 gratis</span></h3>
         <p>Kelas online, bootcamp, dan in-house untuk perusahaan, kampus, dan perorangan. Ada mentor, video, materi, kuis, dan sertifikat pelatihan.</p>
         <span class="go">Masuk LMS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div>
@@ -1140,7 +1159,7 @@
       <h2>Belum yakin layanan mana yang cocok?</h2>
       <p>Ceritakan masalahnya. Kami bantu memilah dan menyarankan langkah pertama.</p>
       <div class="hactions">
-        <button class="btn btn-primary" onclick="go('konsultasi')">Jadwalkan asesmen gratis</button>
+        <button class="btn btn-primary" onclick="go('konsultasi')">Jadwalkan konsultasi awal</button>
         <a class="btn btn-wa" href="https://wa.me/62881080151401?text=Halo%20Verdetira%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20industri." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.1.6 4.1 1.6 5.9L4 27l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.6 0 12-5.3 12-11.9S22.7 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.4 4.5-9.8 10-9.8s10 4.4 10 9.9-4.5 9.8-10 9.8zm5.5-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg> Chat WhatsApp</a>
       </div>
     </div>
@@ -1157,7 +1176,7 @@
       <div class="ilc-hero">
         <div class="hl">
           <span class="eyebrow">Industrial Learning Center · by Verdetira</span>
-          <h1>Naikkan skill industri Anda, <span class="g">mulai gratis</span>.</h1>
+          <h1>Naikkan skill industri Anda, <span class="g">coba gratis</span> di pertemuan pertama.</h1>
           <p class="sub">Pelatihan terapan dari praktisi dan dosen, dalam bentuk kelas online, bootcamp, atau in-house. Pertemuan pertama kelas online gratis.</p>
           <div class="hactions">
             <button class="btn btn-primary" onclick="document.getElementById('katalog').scrollIntoView({behavior:'smooth'})">Jelajahi kelas</button>
@@ -1213,8 +1232,8 @@
       </div>
 
       <div class="promo">
-        <div class="pt">🎉 <b>Batch baru dibuka.</b> Early bird hemat 20% sampai akhir bulan <span style="color:var(--muted)">(contoh promo)</span>.</div>
-        <button class="btn btn-primary" style="padding:10px 18px;font-size:14px" onclick="document.getElementById('katalog').scrollIntoView({behavior:'smooth'})">Lihat kelas</button>
+        <div class="pt">⭐ <b>Member ILC</b>, akses semua kelas online mulai <b>Rp 349.000 per bulan</b>. Bisa berhenti kapan saja.</div>
+        <button class="btn btn-primary" style="padding:10px 18px;font-size:14px" onclick="document.getElementById('paket-member').scrollIntoView({behavior:'smooth'})">Lihat paket</button>
       </div>
 
       <div id="katalog"></div>
@@ -1229,6 +1248,35 @@
       <div class="catfilter" id="catFilter"></div>
       <div class="cat-grid" id="catGrid"></div>
       <div class="cat-more" id="catMore"></div>
+
+      <div id="paket-member"></div>
+      <div class="sec-lbl" style="margin-top:56px"><span class="eyebrow">Paket belajar</span><h3 style="margin-top:8px">Beli per kelas, atau jadi Member dan akses semuanya</h3><p class="plan-sub">Sekali berlangganan, semua kelas online langsung terbuka. Setiap kelas tetap bisa dicoba gratis di pertemuan pertama sebelum Anda memutuskan.</p></div>
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-name">Per kelas</div>
+          <div class="plan-price">Rp 1,2 jt<small> sampai Rp 2,5 jt / kelas</small></div>
+          <p class="plan-desc">Cocok kalau Anda hanya butuh satu atau dua topik.</p>
+          <ul><li>Pertemuan pertama gratis</li><li>Akses penuh kelas yang dibeli</li><li>Sertifikat pelatihan dari ILC</li><li>Modul, kuis, dan rekaman sesi</li></ul>
+          <button class="btn btn-ghost" onclick="document.getElementById('katalog').scrollIntoView({behavior:'smooth'})">Pilih kelas</button>
+        </div>
+        <div class="plan hot">
+          <span class="plan-tag">Paling fleksibel</span>
+          <div class="plan-name">Member Bulanan</div>
+          <div class="plan-price">Rp 349.000<small> / bulan</small></div>
+          <p class="plan-desc">Belajar sebanyak apa pun selama berlangganan.</p>
+          <ul><li>Akses <b class="tcount">semua</b> kelas online</li><li>Kelas baru otomatis ikut terbuka</li><li>Sertifikat pelatihan ILC untuk setiap kelas yang selesai</li><li>Modul, kuis, rekaman sesi, dan pantauan progres</li><li>Berhenti kapan saja, tanpa kontrak</li></ul>
+          <button class="btn btn-primary" onclick="openMember('Member Bulanan (Rp 349.000/bulan)')">Jadi Member</button>
+        </div>
+        <div class="plan">
+          <span class="plan-tag soft">Hemat sekitar 29%</span>
+          <div class="plan-name">Member Tahunan</div>
+          <div class="plan-price">Rp 2.990.000<small> / tahun</small></div>
+          <p class="plan-desc">Setara sekitar Rp 249.000 per bulan, untuk yang serius menambah keahlian.</p>
+          <ul><li>Semua keuntungan Member Bulanan</li><li>Satu kali bayar untuk 12 bulan</li><li>Cocok untuk rencana pengembangan karyawan tahunan</li></ul>
+          <button class="btn btn-ghost" onclick="openMember('Member Tahunan (Rp 2.990.000/tahun)')">Jadi Member Tahunan</button>
+        </div>
+      </div>
+      <p class="plan-note">Member mencakup kelas online. Bootcamp, pelatihan in-house, dan uji sertifikasi resmi oleh lembaga berwenang dihitung terpisah. Untuk tim atau perusahaan, hubungi kami untuk paket member bersama.</p>
 
       <div class="sec-lbl" style="margin-top:46px"><span class="eyebrow">Format belajar</span><h3 style="margin-top:8px">Pilih cara yang paling pas</h3></div>
       <div class="fmt-band">
@@ -1384,6 +1432,24 @@
 
     <div class="modal-bg" id="introModal" onclick="if(event.target===this)closeIntro()">
       <div class="modal" id="introInner"></div>
+    </div>
+
+    <div class="modal-bg" id="memberModal" onclick="if(event.target===this)closeMember()">
+      <div class="modal" style="max-width:520px">
+        <div class="mbody" id="memberBody">
+          <button class="mx" onclick="closeMember()" aria-label="Tutup" style="position:absolute;right:14px;top:12px">×</button>
+          <span class="mtag">Daftar Member ILC</span>
+          <h2 style="margin:10px 0 6px">Mulai berlangganan</h2>
+          <p class="lead" id="memberPlan" style="margin-bottom:18px"></p>
+          <div class="field"><label>Nama lengkap</label><input data-mreq placeholder="Nama Anda"></div>
+          <div class="field"><label>Email</label><input data-mreq type="email" placeholder="nama@email.com"></div>
+          <div class="field"><label>No. WhatsApp</label><input data-mreq inputmode="tel" placeholder="08xx"></div>
+          <div class="field"><label>Paket</label><select id="memberSel"><option>Member Bulanan (Rp 349.000/bulan)</option><option>Member Tahunan (Rp 2.990.000/tahun)</option></select></div>
+          <p class="hint" style="font-size:13px;color:var(--muted);margin:-4px 0 16px">Tim kami akan mengirim instruksi pembayaran dan akses akun lewat WhatsApp dan email.</p>
+          <p class="merr" id="memberErr"></p>
+          <button class="btn btn-primary" style="width:100%" onclick="submitMember()">Kirim pendaftaran</button>
+        </div>
+      </div>
     </div>
 
     <div class="modal-bg" id="lessonModal" onclick="if(event.target===this)closeLesson()">
@@ -1816,78 +1882,78 @@
     'Lean Manufacturing':{cat:'ops',level:'Menengah',rating:'4.9',learners:'300',price:'1.800.000',mentor:'Tim mentor ILC',badge:'Terlaris',lead:'Menghilangkan pemborosan dan mempercepat aliran produksi.',dur:'8 mnt',learn:['Tujuh jenis pemborosan (waste)','Konsep value stream','Penerapan 5S di lapangan']},
     'Implementasi ERP':{cat:'digital',level:'Menengah sampai Lanjut',rating:'4.7',learners:'150',price:'2.500.000',mentor:'Tim mentor ILC',badge:'',lead:'Mengintegrasikan proses bisnis dalam satu sistem.',dur:'9 mnt',learn:['Apa itu ERP & modul intinya','Tahapan implementasi','Kesalahan umum yang harus dihindari']},
     'Sustainability & ESG':{cat:'green',level:'Pemula',rating:'4.8',learners:'220',price:'1.700.000',mentor:'Tim mentor ILC',badge:'Baru',lead:'Menjalankan industri yang lebih hijau dan bertanggung jawab.',dur:'7 mnt',learn:['Konsep ESG untuk industri','Efisiensi energi & material','Pengantar pelaporan keberlanjutan']},
-    "PPIC: Perencanaan dan Pengendalian Produksi":{cat:"ops",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menyusun rencana produksi yang realistis dan mengendalikannya setiap hari.",dur:"8 mnt",learn:["Alur kerja PPIC dari order sampai pengiriman", "Menyusun jadwal produksi induk", "Memantau kapasitas dan keterlambatan"]},
-    "Tata Letak Pabrik dan Aliran Material":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menata mesin, stasiun kerja, dan gudang agar aliran material lebih pendek dan aman.",dur:"8 mnt",learn:["Jenis tata letak dan kapan dipakai", "Analisis aliran material sederhana", "Studi kasus penataan ulang lini"]},
-    "Studi Kerja: Waktu Baku dan Line Balancing":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengukur waktu kerja dan menyeimbangkan beban antar stasiun.",dur:"8 mnt",learn:["Pengukuran waktu dengan jam henti", "Menghitung waktu baku dan kelonggaran", "Line balancing untuk mengurangi bottleneck"]},
-    "Total Productive Maintenance (TPM)":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Melibatkan operator dalam perawatan mesin agar kerusakan mendadak berkurang.",dur:"8 mnt",learn:["Delapan pilar TPM", "Perawatan mandiri oleh operator", "Menyusun jadwal perawatan preventif"]},
-    "OEE: Mengukur Efektivitas Mesin":{cat:"ops",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menghitung OEE dan menemukan sumber kehilangan waktu produksi.",dur:"6 mnt",learn:["Komponen availability, performance, quality", "Six big losses di lantai produksi", "Membaca tren OEE untuk perbaikan"]},
-    "5S dan Manajemen Visual":{cat:"ops",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Membangun area kerja yang rapi, mudah dipantau, dan siap audit.",dur:"6 mnt",learn:["Lima langkah 5S beserta contohnya", "Papan visual dan penandaan area", "Audit 5S yang berkelanjutan"]},
-    "Kaizen dan Problem Solving A3":{cat:"ops",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Perbaikan kecil yang konsisten, ditulis rapi dalam satu lembar A3.",dur:"7 mnt",learn:["Siklus PDCA dalam praktik", "Menyusun laporan A3", "Menjalankan kaizen event bersama tim"]},
-    "Value Stream Mapping":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memetakan aliran nilai dari bahan baku sampai pelanggan untuk melihat pemborosan.",dur:"8 mnt",learn:["Simbol dan cara menggambar VSM", "Menghitung lead time dan waktu proses", "Merancang kondisi masa depan"]},
-    "Manajemen Perawatan dan Keandalan Mesin":{cat:"ops",level:"Menengah sampai Lanjut",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Strategi perawatan berbasis data untuk menekan biaya dan downtime.",dur:"9 mnt",learn:["Preventif, prediktif, dan korektif", "Indikator MTBF dan MTTR", "Prioritas perawatan berbasis risiko"]},
-    "SMED: Mempercepat Pergantian Produk":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memangkas waktu setup agar produksi lebih fleksibel.",dur:"7 mnt",learn:["Membedakan setup internal dan eksternal", "Langkah konversi setup", "Contoh penerapan di lini produksi"]},
-    "Statistical Process Control (SPC)":{cat:"data",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memantau proses dengan peta kendali agar masalah mutu terdeteksi lebih awal.",dur:"8 mnt",learn:["Jenis peta kendali dan pemilihannya", "Membaca pola di luar kendali", "Kapabilitas proses Cp dan Cpk"]},
-    "Seven Tools Pengendalian Kualitas":{cat:"data",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Tujuh alat dasar untuk menemukan dan menyelesaikan masalah mutu.",dur:"7 mnt",learn:["Check sheet, histogram, dan Pareto", "Diagram sebab akibat (fishbone)", "Scatter plot, stratifikasi, peta kendali"]},
-    "Root Cause Analysis dan 5 Why":{cat:"data",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menemukan akar masalah, bukan sekadar menambal gejala.",dur:"6 mnt",learn:["Teknik 5 Why yang benar", "Fishbone untuk diskusi tim", "Memverifikasi akar masalah dengan data"]},
-    "FMEA: Analisis Mode dan Efek Kegagalan":{cat:"data",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengantisipasi kegagalan produk dan proses sebelum terjadi.",dur:"8 mnt",learn:["Langkah menyusun FMEA", "Menentukan severity, occurrence, detection", "Prioritas tindakan berdasarkan risiko"]},
-    "Sistem Manajemen Mutu ISO 9001":{cat:"data",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memahami persyaratan ISO 9001 dan menerapkannya di perusahaan.",dur:"8 mnt",learn:["Struktur klausul ISO 9001", "Pendekatan proses dan berbasis risiko", "Dokumen dan bukti yang perlu disiapkan"]},
-    "Audit Internal Sistem Manajemen":{cat:"data",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Merencanakan dan menjalankan audit internal yang bermanfaat, bukan formalitas.",dur:"8 mnt",learn:["Prinsip audit mengacu ISO 19011", "Menyusun daftar periksa audit", "Menulis temuan dan tindak lanjut"]},
-    "Lean Six Sigma Yellow Belt":{cat:"data",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Gabungan Lean dan Six Sigma untuk proyek perbaikan skala tim.",dur:"9 mnt",learn:["Peran Yellow Belt dalam proyek", "Alat utama di setiap tahap DMAIC", "Memilih proyek perbaikan yang tepat"]},
-    "Design of Experiments (DOE) Dasar":{cat:"data",level:"Lanjut",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Merancang percobaan untuk menemukan pengaturan proses terbaik.",dur:"9 mnt",learn:["Faktor, level, dan respons", "Desain faktorial sederhana", "Membaca hasil dan efek interaksi"]},
-    "Excel untuk Analisis Data Industri":{cat:"data",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengolah data produksi dan mutu dengan Excel secara cepat dan rapi.",dur:"7 mnt",learn:["Rumus dan tabel pivot yang paling berguna", "Membersihkan data mentah", "Grafik untuk laporan harian"]},
-    "Dashboard dan Visualisasi Data dengan Power BI":{cat:"data",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menyajikan data operasi dalam dashboard yang mudah dibaca manajemen.",dur:"8 mnt",learn:["Menghubungkan sumber data", "Membuat visual dan indikator kunci", "Merancang dashboard yang tidak membingungkan"]},
-    "Metrologi dan Kalibrasi Alat Ukur":{cat:"data",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memastikan alat ukur memberi hasil yang bisa dipercaya.",dur:"7 mnt",learn:["Ketelitian, ketepatan, dan ketidakpastian", "Jadwal dan rekaman kalibrasi", "Pengantar analisis sistem pengukuran (MSA)"]},
-    "Dasar K3 untuk Pekerja dan Supervisor":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Bekal K3 yang wajib dipahami setiap orang di area kerja.",dur:"6 mnt",learn:["Bahaya umum di tempat kerja", "Hak dan kewajiban terkait K3", "Kebiasaan aman sehari-hari"]},
-    "HIRADC: Identifikasi Bahaya dan Penilaian Risiko":{cat:"safety",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menyusun HIRADC yang benar-benar dipakai untuk mengendalikan risiko.",dur:"8 mnt",learn:["Identifikasi bahaya per aktivitas", "Matriks penilaian risiko", "Hierarki pengendalian risiko"]},
-    "Job Safety Analysis (JSA)":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memecah pekerjaan menjadi langkah dan menentukan cara aman di tiap langkah.",dur:"6 mnt",learn:["Kapan JSA diperlukan", "Menyusun JSA bersama pekerja", "Contoh JSA pekerjaan berisiko"]},
-    "Ergonomi Angkat Angkut Manual":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Teknik dan desain kerja untuk mencegah cedera punggung saat mengangkat.",dur:"6 mnt",learn:["Prinsip mengangkat yang aman", "Menilai beban angkat dengan metode sederhana", "Alat bantu dan perbaikan desain kerja"]},
-    "Ergonomi Perkantoran dan Kerja Komputer":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menata meja, kursi, dan layar agar kerja di depan komputer tidak melelahkan.",dur:"6 mnt",learn:["Pengaturan posisi duduk dan layar", "Pola istirahat dan peregangan", "Checklist ergonomi ruang kerja"]},
-    "Penilaian Risiko Ergonomi (RULA, REBA, NIOSH)":{cat:"safety",level:"Menengah sampai Lanjut",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menilai postur dan beban kerja secara terukur untuk dasar perbaikan.",dur:"9 mnt",learn:["Kapan memakai RULA, REBA, atau NIOSH", "Langkah penilaian dari foto atau video", "Menyusun rekomendasi perbaikan"]},
-    "Investigasi Insiden dan Kecelakaan Kerja":{cat:"safety",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menyelidiki insiden secara sistematis agar kejadian serupa tidak terulang.",dur:"8 mnt",learn:["Mengamankan lokasi dan mengumpulkan bukti", "Analisis penyebab insiden", "Menulis laporan dan tindakan perbaikan"]},
-    "Tanggap Darurat dan Pencegahan Kebakaran":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Kesiapan menghadapi kebakaran dan keadaan darurat di tempat kerja.",dur:"7 mnt",learn:["Segitiga api dan jenis APAR", "Prosedur evakuasi", "Menyusun rencana tanggap darurat"]},
-    "Sistem Manajemen K3 (SMK3 dan ISO 45001)":{cat:"safety",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Membangun sistem K3 yang terdokumentasi dan siap diaudit.",dur:"9 mnt",learn:["Persyaratan inti SMK3 dan ISO 45001", "Kebijakan, sasaran, dan program K3", "Persiapan menuju audit oleh lembaga berwenang"]},
-    "Lockout/Tagout (LOTO) Dasar":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengisolasi energi berbahaya sebelum perbaikan dan perawatan mesin.",dur:"6 mnt",learn:["Jenis energi berbahaya", "Langkah prosedur LOTO", "Peran pekerja dan pengawas"]},
-    "Keselamatan Bahan Kimia (SDS dan Pelabelan)":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menangani, menyimpan, dan memahami label bahan kimia dengan aman.",dur:"6 mnt",learn:["Membaca lembar data keselamatan (SDS)", "Simbol bahaya dan pelabelan", "Penyimpanan dan penanganan tumpahan"]},
-    "Kesehatan Kerja dan Pengendalian Kelelahan":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menjaga kesehatan pekerja dan mengenali tanda kelelahan sejak awal.",dur:"6 mnt",learn:["Faktor penyebab kelelahan kerja", "Pengaturan shift dan istirahat", "Program kesehatan kerja sederhana"]},
-    "Pengukuran Lingkungan Kerja: Bising, Cahaya, dan Iklim Kerja":{cat:"safety",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengukur kondisi fisik lingkungan kerja dan membandingkannya dengan nilai ambang.",dur:"8 mnt",learn:["Alat ukur dan cara pengukuran", "Membaca hasil terhadap nilai ambang batas", "Pengendalian teknis dan administratif"]},
-    "Dasar Industri 4.0 dan IoT":{cat:"digital",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengenal teknologi Industri 4.0 dan peluang penerapannya di pabrik.",dur:"7 mnt",learn:["Komponen Industri 4.0", "Sensor dan IoT di lantai produksi", "Langkah awal digitalisasi bertahap"]},
-    "AI untuk Produktivitas Kerja":{cat:"digital",level:"Semua level",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memanfaatkan AI untuk pekerjaan harian dengan cara yang aman dan bertanggung jawab.",dur:"6 mnt",learn:["Menulis perintah yang jelas untuk AI", "Contoh pemakaian untuk laporan dan analisis", "Batasan dan kehati-hatian data"]},
-    "Pengantar Data Science dengan Python":{cat:"digital",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengolah dan menganalisis data dengan Python dari nol.",dur:"9 mnt",learn:["Dasar Python dan pandas", "Membersihkan dan merangkum data", "Visualisasi data sederhana"]},
-    "Pemrograman MATLAB untuk Teknik":{cat:"digital",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Dasar MATLAB untuk perhitungan dan simulasi teknik.",dur:"8 mnt",learn:["Sintaks, variabel, dan matriks", "Membuat grafik", "Pemrograman perulangan dan kondisi"]},
-    "Simulasi Sistem Produksi":{cat:"digital",level:"Menengah sampai Lanjut",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menguji skenario perubahan lini produksi lewat simulasi sebelum diterapkan.",dur:"9 mnt",learn:["Konsep simulasi kejadian diskrit", "Membangun model lini sederhana", "Membandingkan skenario perbaikan"]},
-    "Otomasi Administrasi dengan Spreadsheet":{cat:"digital",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengurangi pekerjaan berulang di administrasi dengan spreadsheet dan formulir.",dur:"6 mnt",learn:["Formulir online yang terhubung ke tabel", "Rumus otomatis untuk rekap", "Template laporan yang siap pakai"]},
-    "Keamanan Siber Dasar untuk Karyawan":{cat:"digital",level:"Semua level",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Kebiasaan sederhana untuk melindungi data perusahaan dari serangan siber.",dur:"6 mnt",learn:["Mengenali phishing dan penipuan", "Kata sandi dan autentikasi dua langkah", "Pelaporan insiden keamanan"]},
-    "Manajemen Proyek dengan Tools Digital":{cat:"digital",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengelola tugas, tenggat, dan tim dengan aplikasi manajemen proyek.",dur:"7 mnt",learn:["Menyusun papan tugas dan alur kerja", "Memantau progres dan beban tim", "Pelaporan proyek yang ringkas"]},
-    "Komunikasi Efektif di Tempat Kerja":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menyampaikan pesan dengan jelas kepada atasan, rekan, dan tim lapangan.",dur:"6 mnt",learn:["Mendengar aktif", "Memberi dan menerima umpan balik", "Komunikasi saat situasi sulit"]},
-    "Presentasi dan Public Speaking":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Tampil percaya diri dan meyakinkan saat presentasi.",dur:"6 mnt",learn:["Menyusun alur presentasi", "Mengelola gugup dan bahasa tubuh", "Menjawab pertanyaan dengan tenang"]},
-    "Kepemimpinan untuk Supervisor":{cat:"soft",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memimpin tim produksi dengan tegas, adil, dan memotivasi.",dur:"8 mnt",learn:["Peran supervisor sebagai pemimpin", "Delegasi dan pembagian tugas", "Membangun disiplin tanpa menekan"]},
-    "Problem Solving dan Pengambilan Keputusan":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Kerangka berpikir untuk memecahkan masalah dan memutuskan dengan tepat.",dur:"7 mnt",learn:["Mendefinisikan masalah dengan jelas", "Menimbang alternatif", "Mengambil keputusan di bawah tekanan"]},
-    "Negosiasi dan Persuasi":{cat:"soft",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Bernegosiasi dengan pemasok, pelanggan, atau tim tanpa merusak hubungan.",dur:"7 mnt",learn:["Persiapan sebelum negosiasi", "Teknik tawar-menawar yang etis", "Menutup kesepakatan"]},
-    "Manajemen Waktu dan Produktivitas Pribadi":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengatur prioritas agar pekerjaan penting selesai tepat waktu.",dur:"6 mnt",learn:["Menentukan prioritas", "Merencanakan minggu kerja", "Mengurangi gangguan"]},
-    "Kerja Tim dan Kolaborasi Lintas Fungsi":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Membangun kerja sama yang lancar antar divisi.",dur:"6 mnt",learn:["Peran dan tanggung jawab dalam tim", "Rapat yang efektif", "Mengelola konflik"]},
-    "Penulisan Laporan Teknis":{cat:"soft",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menulis laporan teknis yang ringkas, terstruktur, dan mudah dipahami pembaca.",dur:"7 mnt",learn:["Struktur laporan teknis", "Menyajikan data dalam tabel dan grafik", "Menulis kesimpulan dan rekomendasi"]},
-    "Coaching dan Mentoring untuk Atasan":{cat:"soft",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mendampingi anggota tim agar berkembang dan mandiri.",dur:"7 mnt",learn:["Perbedaan coaching dan mentoring", "Model percakapan coaching", "Menyusun rencana pengembangan"]},
-    "Audit dan Manajemen Energi (ISO 50001)":{cat:"green",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menemukan pemborosan energi dan menyusun program penghematan.",dur:"8 mnt",learn:["Langkah audit energi", "Indikator kinerja energi", "Persyaratan inti ISO 50001"]},
-    "Life Cycle Assessment (LCA)":{cat:"green",level:"Menengah sampai Lanjut",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menghitung dampak lingkungan produk dari bahan baku sampai akhir masa pakai.",dur:"9 mnt",learn:["Tahapan LCA menurut ISO 14040", "Menyusun inventori data", "Membaca dan menyampaikan hasil LCA"]},
-    "Perhitungan Jejak Karbon dan Emisi GRK":{cat:"green",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menghitung emisi gas rumah kaca perusahaan dengan cara yang dapat dipertanggungjawabkan.",dur:"8 mnt",learn:["Cakupan emisi scope 1, 2, dan 3", "Faktor emisi dan perhitungannya", "Menyusun rencana pengurangan emisi"]},
-    "Sistem Manajemen Lingkungan ISO 14001":{cat:"green",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memahami persyaratan ISO 14001 dan cara menerapkannya.",dur:"8 mnt",learn:["Aspek dan dampak lingkungan", "Struktur klausul ISO 14001", "Persiapan menuju audit"]},
-    "Produksi Bersih dan Efisiensi Sumber Daya":{cat:"green",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengurangi pemakaian bahan, air, dan energi sejak dari proses.",dur:"7 mnt",learn:["Prinsip produksi bersih", "Peluang efisiensi di proses", "Menghitung penghematan"]},
-    "Ekonomi Sirkular di Industri":{cat:"green",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengubah sisa produksi menjadi nilai tambah lewat pendekatan sirkular.",dur:"7 mnt",learn:["Konsep reduce, reuse, recycle di industri", "Contoh model bisnis sirkular", "Langkah awal penerapan"]},
-    "Pelaporan Keberlanjutan Berbasis GRI":{cat:"green",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menyusun laporan keberlanjutan yang terstruktur mengacu standar GRI.",dur:"8 mnt",learn:["Struktur standar GRI", "Menentukan topik material", "Mengumpulkan data dan menulis laporan"]},
-    "Manajemen Rantai Pasok":{cat:"scm",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memahami aliran barang, informasi, dan uang dari pemasok sampai pelanggan.",dur:"8 mnt",learn:["Komponen rantai pasok", "Indikator kinerja rantai pasok", "Mengelola risiko pasokan"]},
-    "Manajemen Persediaan dan Gudang":{cat:"scm",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menjaga stok tetap cukup tanpa menumpuk modal di gudang.",dur:"7 mnt",learn:["Klasifikasi ABC", "Titik pemesanan ulang dan stok pengaman", "Tata letak dan administrasi gudang"]},
-    "Peramalan Permintaan (Forecasting)":{cat:"scm",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memperkirakan permintaan sebagai dasar rencana produksi dan pembelian.",dur:"8 mnt",learn:["Metode peramalan sederhana", "Mengukur kesalahan ramalan", "Menggabungkan data dan masukan pasar"]},
-    "Material Requirement Planning (MRP)":{cat:"scm",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menghitung kebutuhan bahan dengan tepat jumlah dan tepat waktu.",dur:"8 mnt",learn:["Struktur produk (BOM)", "Logika perhitungan MRP", "Menghubungkan MRP dengan jadwal produksi"]},
-    "Pengadaan dan Manajemen Pemasok":{cat:"scm",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memilih, menilai, dan membina pemasok agar pasokan stabil dan berkualitas.",dur:"7 mnt",learn:["Proses pengadaan yang tertib", "Kriteria dan penilaian pemasok", "Membangun hubungan jangka panjang"]},
-    "Distribusi dan Manajemen Transportasi":{cat:"scm",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Mengatur pengiriman agar tepat waktu dengan biaya yang efisien.",dur:"7 mnt",learn:["Pilihan moda dan pola distribusi", "Perencanaan rute sederhana", "Biaya logistik dan cara menekannya"]},
-    "Manajemen Proyek untuk Industri":{cat:"biz",level:"Pemula sampai Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Merencanakan dan mengendalikan proyek agar selesai tepat waktu dan anggaran.",dur:"8 mnt",learn:["Struktur rincian kerja (WBS)", "Penjadwalan dan jalur kritis", "Mengendalikan biaya dan perubahan"]},
-    "Business Model Canvas":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Merumuskan model bisnis dalam satu lembar yang mudah dibahas bersama tim.",dur:"6 mnt",learn:["Sembilan blok Business Model Canvas", "Menguji asumsi bisnis", "Contoh kanvas usaha nyata"]},
-    "Analisis Biaya dan Kelayakan Proyek":{cat:"biz",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menilai apakah sebuah investasi atau proyek layak dijalankan.",dur:"8 mnt",learn:["Biaya tetap, variabel, dan titik impas", "NPV, IRR, dan periode pengembalian", "Menyusun ringkasan kelayakan"]},
-    "Keuangan Dasar untuk Non-Keuangan":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Membaca laporan keuangan dan memahami dampak keputusan operasional terhadap biaya.",dur:"7 mnt",learn:["Laporan laba rugi dan neraca", "Arus kas", "Biaya produksi dan harga pokok"]},
-    "Kewirausahaan dan Pengembangan UMKM":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Membangun dan menumbuhkan usaha kecil secara bertahap dan terukur.",dur:"7 mnt",learn:["Menemukan peluang usaha", "Pencatatan keuangan sederhana", "Strategi tumbuh untuk UMKM"]},
-    "Pemasaran Digital untuk UMKM":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Menjangkau pelanggan lewat media sosial dan marketplace.",dur:"6 mnt",learn:["Menentukan target pasar", "Konten yang menarik dan konsisten", "Membaca data penjualan dan iklan"]},
-    "Perizinan Berusaha dan NIB lewat OSS":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Memahami langkah mengurus NIB dan perizinan berusaha berbasis risiko.",dur:"6 mnt",learn:["Apa itu NIB dan KBLI", "Alur pendaftaran di OSS", "Kewajiban setelah NIB terbit"]},
-    "Strategi Bisnis dan Inovasi Produk":{cat:"biz",level:"Menengah",rating:'',learners:'',price:'',mentor:'Tim mentor ILC',badge:'',lead:"Merancang strategi dan inovasi agar usaha tetap bersaing.",dur:"8 mnt",learn:["Analisis lingkungan bisnis", "Menentukan keunggulan bersaing", "Proses pengembangan produk baru"]}
+    "PPIC: Perencanaan dan Pengendalian Produksi":{cat:"ops",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menyusun rencana produksi yang realistis dan mengendalikannya setiap hari.",dur:"8 mnt",learn:["Alur kerja PPIC dari order sampai pengiriman", "Menyusun jadwal produksi induk", "Memantau kapasitas dan keterlambatan"]},
+    "Tata Letak Pabrik dan Aliran Material":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menata mesin, stasiun kerja, dan gudang agar aliran material lebih pendek dan aman.",dur:"8 mnt",learn:["Jenis tata letak dan kapan dipakai", "Analisis aliran material sederhana", "Studi kasus penataan ulang lini"]},
+    "Studi Kerja: Waktu Baku dan Line Balancing":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengukur waktu kerja dan menyeimbangkan beban antar stasiun.",dur:"8 mnt",learn:["Pengukuran waktu dengan jam henti", "Menghitung waktu baku dan kelonggaran", "Line balancing untuk mengurangi bottleneck"]},
+    "Total Productive Maintenance (TPM)":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Melibatkan operator dalam perawatan mesin agar kerusakan mendadak berkurang.",dur:"8 mnt",learn:["Delapan pilar TPM", "Perawatan mandiri oleh operator", "Menyusun jadwal perawatan preventif"]},
+    "OEE: Mengukur Efektivitas Mesin":{cat:"ops",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menghitung OEE dan menemukan sumber kehilangan waktu produksi.",dur:"6 mnt",learn:["Komponen availability, performance, quality", "Six big losses di lantai produksi", "Membaca tren OEE untuk perbaikan"]},
+    "5S dan Manajemen Visual":{cat:"ops",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Membangun area kerja yang rapi, mudah dipantau, dan siap audit.",dur:"6 mnt",learn:["Lima langkah 5S beserta contohnya", "Papan visual dan penandaan area", "Audit 5S yang berkelanjutan"]},
+    "Kaizen dan Problem Solving A3":{cat:"ops",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Perbaikan kecil yang konsisten, ditulis rapi dalam satu lembar A3.",dur:"7 mnt",learn:["Siklus PDCA dalam praktik", "Menyusun laporan A3", "Menjalankan kaizen event bersama tim"]},
+    "Value Stream Mapping":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Memetakan aliran nilai dari bahan baku sampai pelanggan untuk melihat pemborosan.",dur:"8 mnt",learn:["Simbol dan cara menggambar VSM", "Menghitung lead time dan waktu proses", "Merancang kondisi masa depan"]},
+    "Manajemen Perawatan dan Keandalan Mesin":{cat:"ops",level:"Menengah sampai Lanjut",rating:'',learners:'',price:'2.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Strategi perawatan berbasis data untuk menekan biaya dan downtime.",dur:"9 mnt",learn:["Preventif, prediktif, dan korektif", "Indikator MTBF dan MTTR", "Prioritas perawatan berbasis risiko"]},
+    "SMED: Mempercepat Pergantian Produk":{cat:"ops",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Memangkas waktu setup agar produksi lebih fleksibel.",dur:"7 mnt",learn:["Membedakan setup internal dan eksternal", "Langkah konversi setup", "Contoh penerapan di lini produksi"]},
+    "Statistical Process Control (SPC)":{cat:"data",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Memantau proses dengan peta kendali agar masalah mutu terdeteksi lebih awal.",dur:"8 mnt",learn:["Jenis peta kendali dan pemilihannya", "Membaca pola di luar kendali", "Kapabilitas proses Cp dan Cpk"]},
+    "Seven Tools Pengendalian Kualitas":{cat:"data",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Tujuh alat dasar untuk menemukan dan menyelesaikan masalah mutu.",dur:"7 mnt",learn:["Check sheet, histogram, dan Pareto", "Diagram sebab akibat (fishbone)", "Scatter plot, stratifikasi, peta kendali"]},
+    "Root Cause Analysis dan 5 Why":{cat:"data",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menemukan akar masalah, bukan sekadar menambal gejala.",dur:"6 mnt",learn:["Teknik 5 Why yang benar", "Fishbone untuk diskusi tim", "Memverifikasi akar masalah dengan data"]},
+    "FMEA: Analisis Mode dan Efek Kegagalan":{cat:"data",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengantisipasi kegagalan produk dan proses sebelum terjadi.",dur:"8 mnt",learn:["Langkah menyusun FMEA", "Menentukan severity, occurrence, detection", "Prioritas tindakan berdasarkan risiko"]},
+    "Sistem Manajemen Mutu ISO 9001":{cat:"data",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Memahami persyaratan ISO 9001 dan menerapkannya di perusahaan.",dur:"8 mnt",learn:["Struktur klausul ISO 9001", "Pendekatan proses dan berbasis risiko", "Dokumen dan bukti yang perlu disiapkan"]},
+    "Audit Internal Sistem Manajemen":{cat:"data",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Merencanakan dan menjalankan audit internal yang bermanfaat, bukan formalitas.",dur:"8 mnt",learn:["Prinsip audit mengacu ISO 19011", "Menyusun daftar periksa audit", "Menulis temuan dan tindak lanjut"]},
+    "Lean Six Sigma Yellow Belt":{cat:"data",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Gabungan Lean dan Six Sigma untuk proyek perbaikan skala tim.",dur:"9 mnt",learn:["Peran Yellow Belt dalam proyek", "Alat utama di setiap tahap DMAIC", "Memilih proyek perbaikan yang tepat"]},
+    "Design of Experiments (DOE) Dasar":{cat:"data",level:"Lanjut",rating:'',learners:'',price:'2.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Merancang percobaan untuk menemukan pengaturan proses terbaik.",dur:"9 mnt",learn:["Faktor, level, dan respons", "Desain faktorial sederhana", "Membaca hasil dan efek interaksi"]},
+    "Excel untuk Analisis Data Industri":{cat:"data",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengolah data produksi dan mutu dengan Excel secara cepat dan rapi.",dur:"7 mnt",learn:["Rumus dan tabel pivot yang paling berguna", "Membersihkan data mentah", "Grafik untuk laporan harian"]},
+    "Dashboard dan Visualisasi Data dengan Power BI":{cat:"data",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menyajikan data operasi dalam dashboard yang mudah dibaca manajemen.",dur:"8 mnt",learn:["Menghubungkan sumber data", "Membuat visual dan indikator kunci", "Merancang dashboard yang tidak membingungkan"]},
+    "Metrologi dan Kalibrasi Alat Ukur":{cat:"data",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Memastikan alat ukur memberi hasil yang bisa dipercaya.",dur:"7 mnt",learn:["Ketelitian, ketepatan, dan ketidakpastian", "Jadwal dan rekaman kalibrasi", "Pengantar analisis sistem pengukuran (MSA)"]},
+    "Dasar K3 untuk Pekerja dan Supervisor":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Bekal K3 yang wajib dipahami setiap orang di area kerja.",dur:"6 mnt",learn:["Bahaya umum di tempat kerja", "Hak dan kewajiban terkait K3", "Kebiasaan aman sehari-hari"]},
+    "HIRADC: Identifikasi Bahaya dan Penilaian Risiko":{cat:"safety",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menyusun HIRADC yang benar-benar dipakai untuk mengendalikan risiko.",dur:"8 mnt",learn:["Identifikasi bahaya per aktivitas", "Matriks penilaian risiko", "Hierarki pengendalian risiko"]},
+    "Job Safety Analysis (JSA)":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Memecah pekerjaan menjadi langkah dan menentukan cara aman di tiap langkah.",dur:"6 mnt",learn:["Kapan JSA diperlukan", "Menyusun JSA bersama pekerja", "Contoh JSA pekerjaan berisiko"]},
+    "Ergonomi Angkat Angkut Manual":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Teknik dan desain kerja untuk mencegah cedera punggung saat mengangkat.",dur:"6 mnt",learn:["Prinsip mengangkat yang aman", "Menilai beban angkat dengan metode sederhana", "Alat bantu dan perbaikan desain kerja"]},
+    "Ergonomi Perkantoran dan Kerja Komputer":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menata meja, kursi, dan layar agar kerja di depan komputer tidak melelahkan.",dur:"6 mnt",learn:["Pengaturan posisi duduk dan layar", "Pola istirahat dan peregangan", "Checklist ergonomi ruang kerja"]},
+    "Penilaian Risiko Ergonomi (RULA, REBA, NIOSH)":{cat:"safety",level:"Menengah sampai Lanjut",rating:'',learners:'',price:'2.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Menilai postur dan beban kerja secara terukur untuk dasar perbaikan.",dur:"9 mnt",learn:["Kapan memakai RULA, REBA, atau NIOSH", "Langkah penilaian dari foto atau video", "Menyusun rekomendasi perbaikan"]},
+    "Investigasi Insiden dan Kecelakaan Kerja":{cat:"safety",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menyelidiki insiden secara sistematis agar kejadian serupa tidak terulang.",dur:"8 mnt",learn:["Mengamankan lokasi dan mengumpulkan bukti", "Analisis penyebab insiden", "Menulis laporan dan tindakan perbaikan"]},
+    "Tanggap Darurat dan Pencegahan Kebakaran":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Kesiapan menghadapi kebakaran dan keadaan darurat di tempat kerja.",dur:"7 mnt",learn:["Segitiga api dan jenis APAR", "Prosedur evakuasi", "Menyusun rencana tanggap darurat"]},
+    "Sistem Manajemen K3 (SMK3 dan ISO 45001)":{cat:"safety",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Membangun sistem K3 yang terdokumentasi dan siap diaudit.",dur:"9 mnt",learn:["Persyaratan inti SMK3 dan ISO 45001", "Kebijakan, sasaran, dan program K3", "Persiapan menuju audit oleh lembaga berwenang"]},
+    "Lockout/Tagout (LOTO) Dasar":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengisolasi energi berbahaya sebelum perbaikan dan perawatan mesin.",dur:"6 mnt",learn:["Jenis energi berbahaya", "Langkah prosedur LOTO", "Peran pekerja dan pengawas"]},
+    "Keselamatan Bahan Kimia (SDS dan Pelabelan)":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menangani, menyimpan, dan memahami label bahan kimia dengan aman.",dur:"6 mnt",learn:["Membaca lembar data keselamatan (SDS)", "Simbol bahaya dan pelabelan", "Penyimpanan dan penanganan tumpahan"]},
+    "Kesehatan Kerja dan Pengendalian Kelelahan":{cat:"safety",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menjaga kesehatan pekerja dan mengenali tanda kelelahan sejak awal.",dur:"6 mnt",learn:["Faktor penyebab kelelahan kerja", "Pengaturan shift dan istirahat", "Program kesehatan kerja sederhana"]},
+    "Pengukuran Lingkungan Kerja: Bising, Cahaya, dan Iklim Kerja":{cat:"safety",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengukur kondisi fisik lingkungan kerja dan membandingkannya dengan nilai ambang.",dur:"8 mnt",learn:["Alat ukur dan cara pengukuran", "Membaca hasil terhadap nilai ambang batas", "Pengendalian teknis dan administratif"]},
+    "Dasar Industri 4.0 dan IoT":{cat:"digital",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengenal teknologi Industri 4.0 dan peluang penerapannya di pabrik.",dur:"7 mnt",learn:["Komponen Industri 4.0", "Sensor dan IoT di lantai produksi", "Langkah awal digitalisasi bertahap"]},
+    "AI untuk Produktivitas Kerja":{cat:"digital",level:"Semua level",rating:'',learners:'',price:'1.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Memanfaatkan AI untuk pekerjaan harian dengan cara yang aman dan bertanggung jawab.",dur:"6 mnt",learn:["Menulis perintah yang jelas untuk AI", "Contoh pemakaian untuk laporan dan analisis", "Batasan dan kehati-hatian data"]},
+    "Pengantar Data Science dengan Python":{cat:"digital",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengolah dan menganalisis data dengan Python dari nol.",dur:"9 mnt",learn:["Dasar Python dan pandas", "Membersihkan dan merangkum data", "Visualisasi data sederhana"]},
+    "Pemrograman MATLAB untuk Teknik":{cat:"digital",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Dasar MATLAB untuk perhitungan dan simulasi teknik.",dur:"8 mnt",learn:["Sintaks, variabel, dan matriks", "Membuat grafik", "Pemrograman perulangan dan kondisi"]},
+    "Simulasi Sistem Produksi":{cat:"digital",level:"Menengah sampai Lanjut",rating:'',learners:'',price:'2.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Menguji skenario perubahan lini produksi lewat simulasi sebelum diterapkan.",dur:"9 mnt",learn:["Konsep simulasi kejadian diskrit", "Membangun model lini sederhana", "Membandingkan skenario perbaikan"]},
+    "Otomasi Administrasi dengan Spreadsheet":{cat:"digital",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengurangi pekerjaan berulang di administrasi dengan spreadsheet dan formulir.",dur:"6 mnt",learn:["Formulir online yang terhubung ke tabel", "Rumus otomatis untuk rekap", "Template laporan yang siap pakai"]},
+    "Keamanan Siber Dasar untuk Karyawan":{cat:"digital",level:"Semua level",rating:'',learners:'',price:'1.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Kebiasaan sederhana untuk melindungi data perusahaan dari serangan siber.",dur:"6 mnt",learn:["Mengenali phishing dan penipuan", "Kata sandi dan autentikasi dua langkah", "Pelaporan insiden keamanan"]},
+    "Manajemen Proyek dengan Tools Digital":{cat:"digital",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengelola tugas, tenggat, dan tim dengan aplikasi manajemen proyek.",dur:"7 mnt",learn:["Menyusun papan tugas dan alur kerja", "Memantau progres dan beban tim", "Pelaporan proyek yang ringkas"]},
+    "Komunikasi Efektif di Tempat Kerja":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'1.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Menyampaikan pesan dengan jelas kepada atasan, rekan, dan tim lapangan.",dur:"6 mnt",learn:["Mendengar aktif", "Memberi dan menerima umpan balik", "Komunikasi saat situasi sulit"]},
+    "Presentasi dan Public Speaking":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'1.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Tampil percaya diri dan meyakinkan saat presentasi.",dur:"6 mnt",learn:["Menyusun alur presentasi", "Mengelola gugup dan bahasa tubuh", "Menjawab pertanyaan dengan tenang"]},
+    "Kepemimpinan untuk Supervisor":{cat:"soft",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Memimpin tim produksi dengan tegas, adil, dan memotivasi.",dur:"8 mnt",learn:["Peran supervisor sebagai pemimpin", "Delegasi dan pembagian tugas", "Membangun disiplin tanpa menekan"]},
+    "Problem Solving dan Pengambilan Keputusan":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'1.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Kerangka berpikir untuk memecahkan masalah dan memutuskan dengan tepat.",dur:"7 mnt",learn:["Mendefinisikan masalah dengan jelas", "Menimbang alternatif", "Mengambil keputusan di bawah tekanan"]},
+    "Negosiasi dan Persuasi":{cat:"soft",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Bernegosiasi dengan pemasok, pelanggan, atau tim tanpa merusak hubungan.",dur:"7 mnt",learn:["Persiapan sebelum negosiasi", "Teknik tawar-menawar yang etis", "Menutup kesepakatan"]},
+    "Manajemen Waktu dan Produktivitas Pribadi":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'1.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengatur prioritas agar pekerjaan penting selesai tepat waktu.",dur:"6 mnt",learn:["Menentukan prioritas", "Merencanakan minggu kerja", "Mengurangi gangguan"]},
+    "Kerja Tim dan Kolaborasi Lintas Fungsi":{cat:"soft",level:"Semua level",rating:'',learners:'',price:'1.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Membangun kerja sama yang lancar antar divisi.",dur:"6 mnt",learn:["Peran dan tanggung jawab dalam tim", "Rapat yang efektif", "Mengelola konflik"]},
+    "Penulisan Laporan Teknis":{cat:"soft",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menulis laporan teknis yang ringkas, terstruktur, dan mudah dipahami pembaca.",dur:"7 mnt",learn:["Struktur laporan teknis", "Menyajikan data dalam tabel dan grafik", "Menulis kesimpulan dan rekomendasi"]},
+    "Coaching dan Mentoring untuk Atasan":{cat:"soft",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Mendampingi anggota tim agar berkembang dan mandiri.",dur:"7 mnt",learn:["Perbedaan coaching dan mentoring", "Model percakapan coaching", "Menyusun rencana pengembangan"]},
+    "Audit dan Manajemen Energi (ISO 50001)":{cat:"green",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menemukan pemborosan energi dan menyusun program penghematan.",dur:"8 mnt",learn:["Langkah audit energi", "Indikator kinerja energi", "Persyaratan inti ISO 50001"]},
+    "Life Cycle Assessment (LCA)":{cat:"green",level:"Menengah sampai Lanjut",rating:'',learners:'',price:'2.200.000',mentor:'Tim mentor ILC',badge:'',lead:"Menghitung dampak lingkungan produk dari bahan baku sampai akhir masa pakai.",dur:"9 mnt",learn:["Tahapan LCA menurut ISO 14040", "Menyusun inventori data", "Membaca dan menyampaikan hasil LCA"]},
+    "Perhitungan Jejak Karbon dan Emisi GRK":{cat:"green",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menghitung emisi gas rumah kaca perusahaan dengan cara yang dapat dipertanggungjawabkan.",dur:"8 mnt",learn:["Cakupan emisi scope 1, 2, dan 3", "Faktor emisi dan perhitungannya", "Menyusun rencana pengurangan emisi"]},
+    "Sistem Manajemen Lingkungan ISO 14001":{cat:"green",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Memahami persyaratan ISO 14001 dan cara menerapkannya.",dur:"8 mnt",learn:["Aspek dan dampak lingkungan", "Struktur klausul ISO 14001", "Persiapan menuju audit"]},
+    "Produksi Bersih dan Efisiensi Sumber Daya":{cat:"green",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengurangi pemakaian bahan, air, dan energi sejak dari proses.",dur:"7 mnt",learn:["Prinsip produksi bersih", "Peluang efisiensi di proses", "Menghitung penghematan"]},
+    "Ekonomi Sirkular di Industri":{cat:"green",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengubah sisa produksi menjadi nilai tambah lewat pendekatan sirkular.",dur:"7 mnt",learn:["Konsep reduce, reuse, recycle di industri", "Contoh model bisnis sirkular", "Langkah awal penerapan"]},
+    "Pelaporan Keberlanjutan Berbasis GRI":{cat:"green",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menyusun laporan keberlanjutan yang terstruktur mengacu standar GRI.",dur:"8 mnt",learn:["Struktur standar GRI", "Menentukan topik material", "Mengumpulkan data dan menulis laporan"]},
+    "Manajemen Rantai Pasok":{cat:"scm",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Memahami aliran barang, informasi, dan uang dari pemasok sampai pelanggan.",dur:"8 mnt",learn:["Komponen rantai pasok", "Indikator kinerja rantai pasok", "Mengelola risiko pasokan"]},
+    "Manajemen Persediaan dan Gudang":{cat:"scm",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menjaga stok tetap cukup tanpa menumpuk modal di gudang.",dur:"7 mnt",learn:["Klasifikasi ABC", "Titik pemesanan ulang dan stok pengaman", "Tata letak dan administrasi gudang"]},
+    "Peramalan Permintaan (Forecasting)":{cat:"scm",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Memperkirakan permintaan sebagai dasar rencana produksi dan pembelian.",dur:"8 mnt",learn:["Metode peramalan sederhana", "Mengukur kesalahan ramalan", "Menggabungkan data dan masukan pasar"]},
+    "Material Requirement Planning (MRP)":{cat:"scm",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menghitung kebutuhan bahan dengan tepat jumlah dan tepat waktu.",dur:"8 mnt",learn:["Struktur produk (BOM)", "Logika perhitungan MRP", "Menghubungkan MRP dengan jadwal produksi"]},
+    "Pengadaan dan Manajemen Pemasok":{cat:"scm",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Memilih, menilai, dan membina pemasok agar pasokan stabil dan berkualitas.",dur:"7 mnt",learn:["Proses pengadaan yang tertib", "Kriteria dan penilaian pemasok", "Membangun hubungan jangka panjang"]},
+    "Distribusi dan Manajemen Transportasi":{cat:"scm",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Mengatur pengiriman agar tepat waktu dengan biaya yang efisien.",dur:"7 mnt",learn:["Pilihan moda dan pola distribusi", "Perencanaan rute sederhana", "Biaya logistik dan cara menekannya"]},
+    "Manajemen Proyek untuk Industri":{cat:"biz",level:"Pemula sampai Menengah",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Merencanakan dan mengendalikan proyek agar selesai tepat waktu dan anggaran.",dur:"8 mnt",learn:["Struktur rincian kerja (WBS)", "Penjadwalan dan jalur kritis", "Mengendalikan biaya dan perubahan"]},
+    "Business Model Canvas":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Merumuskan model bisnis dalam satu lembar yang mudah dibahas bersama tim.",dur:"6 mnt",learn:["Sembilan blok Business Model Canvas", "Menguji asumsi bisnis", "Contoh kanvas usaha nyata"]},
+    "Analisis Biaya dan Kelayakan Proyek":{cat:"biz",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Menilai apakah sebuah investasi atau proyek layak dijalankan.",dur:"8 mnt",learn:["Biaya tetap, variabel, dan titik impas", "NPV, IRR, dan periode pengembalian", "Menyusun ringkasan kelayakan"]},
+    "Keuangan Dasar untuk Non-Keuangan":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Membaca laporan keuangan dan memahami dampak keputusan operasional terhadap biaya.",dur:"7 mnt",learn:["Laporan laba rugi dan neraca", "Arus kas", "Biaya produksi dan harga pokok"]},
+    "Kewirausahaan dan Pengembangan UMKM":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Membangun dan menumbuhkan usaha kecil secara bertahap dan terukur.",dur:"7 mnt",learn:["Menemukan peluang usaha", "Pencatatan keuangan sederhana", "Strategi tumbuh untuk UMKM"]},
+    "Pemasaran Digital untuk UMKM":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Menjangkau pelanggan lewat media sosial dan marketplace.",dur:"6 mnt",learn:["Menentukan target pasar", "Konten yang menarik dan konsisten", "Membaca data penjualan dan iklan"]},
+    "Perizinan Berusaha dan NIB lewat OSS":{cat:"biz",level:"Pemula",rating:'',learners:'',price:'1.500.000',mentor:'Tim mentor ILC',badge:'',lead:"Memahami langkah mengurus NIB dan perizinan berusaha berbasis risiko.",dur:"6 mnt",learn:["Apa itu NIB dan KBLI", "Alur pendaftaran di OSS", "Kewajiban setelah NIB terbit"]},
+    "Strategi Bisnis dan Inovasi Produk":{cat:"biz",level:"Menengah",rating:'',learners:'',price:'1.800.000',mentor:'Tim mentor ILC',badge:'',lead:"Merancang strategi dan inovasi agar usaha tetap bersaing.",dur:"8 mnt",learn:["Analisis lingkungan bisnis", "Menentukan keunggulan bersaing", "Proses pengembangan produk baru"]}
   };
   const INTRO_KEYS=Object.keys(INTRO);
 
@@ -1920,6 +1986,7 @@
     f.innerHTML=`<button class="catchip${activeCat==='all'?' active':''}" onclick="filterCat('all',this)">Semua <span class="cc">${INTRO_KEYS.length}</span></button>`+
       Object.keys(CAT).filter(c=>cnt[c]).map(c=>`<button class="catchip${activeCat===c?' active':''}" onclick="filterCat('${c}',this)">${CAT[c].l} <span class="cc">${cnt[c]}</span></button>`).join('');
     const tc=document.getElementById('temaCount'); if(tc) tc.textContent=INTRO_KEYS.length;
+    document.querySelectorAll('.tcount').forEach(e=>e.textContent='semua '+INTRO_KEYS.length);
   }
   function renderTemaOpts(){
     const box=document.getElementById('temaOpts'); if(!box) return;
@@ -1974,7 +2041,7 @@
             </div></div>
           </div>
           <div class="cfoot">
-            <div class="cprice"><b>${it.price?'Rp '+it.price:'Tanya biaya'}</b><small>pertemuan 1 gratis</small></div>
+            <div class="cprice"><b>Rp ${it.price}</b><small>pertemuan 1 gratis · termasuk Member</small></div>
             <button class="cbtn" onclick="openIntro(${i})">Coba gratis</button>
           </div>
         </div>`;
@@ -1994,7 +2061,8 @@
         <span class="mtag">Materi pengantar</span>
         <h2>${key}</h2>
         <p class="lead">${it.lead}</p>
-        <div class="cmeta2" style="margin:-10px 0 18px">${CAT[it.cat].l} · ${it.level} · Diajar mentor praktisi ILC · ${it.price?'Rp '+it.price:'Biaya menyesuaikan format dan jumlah peserta'}</div>
+        <div class="cmeta2" style="margin:-10px 0 18px">${CAT[it.cat].l} · ${it.level} · Diajar mentor praktisi ILC · Rp ${it.price} per kelas, pertemuan pertama gratis</div>
+        <div class="memnote">Kelas ini juga termasuk <b>Member ILC</b>: akses semua ${INTRO_KEYS.length} kelas mulai Rp 349.000 per bulan. <a href="#paket-member" onclick="closeIntro();setTimeout(function(){document.getElementById('paket-member').scrollIntoView({behavior:'smooth'})},50);return false;">Lihat paket</a></div>
         <p style="font-weight:500;margin-bottom:10px">Yang akan Anda pelajari</p>
         <ul class="checklist">${learn}</ul>
         <div class="mact">
@@ -2006,6 +2074,26 @@
     document.body.style.overflow='hidden';
   }
   function playIntro(el){el.innerHTML='<span style="color:#13213F;font-size:12px;font-family:monospace">▶ memutar…</span>';}
+  function openMember(plan){
+    const m=document.getElementById('memberModal');
+    document.getElementById('memberSel').value=plan;
+    document.getElementById('memberPlan').textContent='Akses semua '+INTRO_KEYS.length+' kelas online. Pilih paket dan isi data di bawah.';
+    document.getElementById('memberErr').textContent='';
+    m.classList.add('show');document.body.style.overflow='hidden';
+  }
+  function closeMember(){document.getElementById('memberModal').classList.remove('show');document.body.style.overflow='';}
+  function submitMember(){
+    const body=document.getElementById('memberBody');
+    const req=[...body.querySelectorAll('[data-mreq]')];
+    const empty=req.find(x=>!x.value.trim());
+    const em=body.querySelector('input[type=email]');
+    const err=document.getElementById('memberErr');
+    if(empty){err.textContent='Lengkapi nama, email, dan nomor WhatsApp dulu.';empty.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent='Format email belum benar.';em.focus();return;}
+    err.textContent='';
+    sendLead('Member ILC',body,{paket:document.getElementById('memberSel').value});
+    body.innerHTML='<button class="mx" onclick="closeMember()" aria-label="Tutup" style="position:absolute;right:14px;top:12px">×</button><span class="mtag">Terkirim</span><h2 style="margin:10px 0 8px">Terima kasih</h2><p class="lead">Pendaftaran Member ILC sudah kami terima. Tim kami akan menghubungi Anda lewat WhatsApp untuk pembayaran dan aktivasi akun.</p><button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="closeMember()">Tutup</button>';
+  }
   function closeIntro(){document.getElementById('introModal').classList.remove('show');document.body.style.overflow='';}
 
   function showPelLanding(){
@@ -2173,7 +2261,7 @@
       body=`${sum}
         <div class="note free"><h4>Pertemuan pertama gratis 🎉</h4><p>Mulai kelas online tanpa bayar. Lanjutkan pembayaran kapan saja untuk mengakses keseluruhan program (Rp ${price}).</p></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px">
-          <button class="btn btn-light" onclick="finishPay('free')">Mulai gratis</button>
+          <button class="btn btn-light" onclick="finishPay('free')">Ikut pertemuan pertama gratis</button>
           <button class="btn btn-ghost" onclick="showMethods('${price}')">Bayar sekarang</button>
         </div>
         <div id="methodsWrap"></div>`;
