@@ -1,4 +1,4 @@
-# nama-file sumber (foto baru dari Unsplash, lisensi gratis)
+# nama-file sumber (foto bebas lisensi: Unsplash; ergonomi = Hand dynamometer, Wikimedia Commons, CC0)
 hero-lini https://verdetira.netlify.app/img/hero-lini.jpg
 k3-tim https://verdetira.netlify.app/img/k3-tim.jpg
 tata-letak https://verdetira.netlify.app/img/tata-letak.jpg
@@ -9,7 +9,7 @@ kenapa https://verdetira.netlify.app/img/kenapa.jpg
 lean https://verdetira.netlify.app/img/lean.jpg
 kualitas https://verdetira.netlify.app/img/kualitas.jpg
 erp https://verdetira.netlify.app/img/erp.jpg
-ergonomi https://images.unsplash.com/photo-1769029271190-36b22f5e6771?w=1200&h=800&fit=crop&crop=entropy&q=80&fm=jpg
+ergonomi https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Hand_dynamometer.jpg/1280px-Hand_dynamometer.jpg
 lca https://images.unsplash.com/photo-1585496058078-29596a3a7ced?w=1200&h=800&fit=crop&crop=entropy&q=80&fm=jpg
 esg https://images.unsplash.com/photo-1786913507799-0ddbb3e7dbb6?w=1200&h=800&fit=crop&crop=entropy&q=80&fm=jpg
 kelas https://images.unsplash.com/photo-1758691736067-b309ee3ef7b9?w=1200&h=800&fit=crop&crop=entropy&q=80&fm=jpg
