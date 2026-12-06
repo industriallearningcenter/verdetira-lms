@@ -233,6 +233,25 @@
   .cat-more .cm-note{font-size:13px;color:var(--muted)}
   .tema-grp{grid-column:1/-1;font-size:13px;font-weight:700;letter-spacing:.02em;margin:14px 0 2px}
   .tema-grp:first-child{margin-top:0}
+  #catGrid{align-items:start}
+  .ccard{cursor:pointer}
+  .ctoggle{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:0;border:0;background:none;font:600 13.5px inherit;font-family:inherit;color:var(--acc,#1F6E4E);cursor:pointer}
+  .ctoggle svg{transition:transform .25s}
+  .ccard.open .ctoggle svg{transform:rotate(180deg)}
+  .ctoggle .t-c,.ccard.open .ctoggle .t-o,.ccard.open .clead{display:none}
+  .ccard.open .ctoggle .t-c{display:inline}
+  .cdrop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .ccard.open .cdrop{grid-template-rows:1fr}
+  .cdrop-in{overflow:hidden;min-height:0}
+  .cdrop-in>p{font-size:14px;line-height:1.6;color:var(--ink);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .cdrop-in b{display:block;font-size:13px;font-weight:600;margin-top:12px}
+  .cdrop-in ul{list-style:none;padding:0;margin:6px 0 0}
+  .cdrop-in li{position:relative;padding:4px 0 4px 22px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .cdrop-in li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--acc,#1F6E4E);opacity:.85;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='12'/></svg>")}
+  .cfmt{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .cfmt span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--bg,#F3F1EC);border:1px solid var(--line);color:var(--muted)}
+  .clink{margin-top:12px;padding:0;border:0;background:none;font:600 13.5px inherit;font-family:inherit;color:var(--acc,#1F6E4E);cursor:pointer}
+  .clink:hover,.ctoggle:hover{text-decoration:underline}
   @media (max-width:640px){.catfilter{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:2px 20px 6px;scrollbar-width:none}.catfilter::-webkit-scrollbar{display:none}.catchip{flex:0 0 auto}}
 
   /* course cards */
@@ -1884,6 +1903,17 @@
   };
   let activeCat='all', searchQuery='', catShown=12;
   const CAT_PAGE=12;
+  let openCard=null;
+  const CAT_FOR={ops:'supervisor produksi, staf PPIC, engineer, dan pelaku UMKM manufaktur',data:'staf QC dan QA, engineer proses, analis data, serta tim perbaikan mutu',safety:'petugas K3, supervisor, HRD, dan pekerja lapangan',digital:'staf administrasi, engineer, analis, dan tim yang ingin bekerja lebih efisien dengan teknologi',soft:'karyawan, supervisor, dan calon pemimpin di semua bidang',green:'tim lingkungan, HSE, energi, dan penyusun laporan keberlanjutan',scm:'staf logistik, gudang, pembelian, dan PPIC',biz:'manajer, pemilik usaha, pelaku UMKM, dan tim pengembangan bisnis'};
+  function toggleCard(i,ev){
+    if(ev && ev.target.closest('button:not(.ctoggle),a')) return;
+    openCard = openCard===i ? null : i;
+    document.querySelectorAll('#catGrid .ccard').forEach(c=>{
+      const on = +c.dataset.i===openCard;
+      c.classList.toggle('open', on);
+      const t=c.querySelector('.ctoggle'); if(t) t.setAttribute('aria-expanded', on?'true':'false');
+    });
+  }
   function renderCatFilter(){
     const f=document.getElementById('catFilter'); if(!f) return;
     const cnt={}; INTRO_KEYS.forEach(k=>{const c=INTRO[k].cat; cnt[c]=(cnt[c]||0)+1;});
@@ -1900,7 +1930,7 @@
   }
   function moreCourses(){ catShown+=CAT_PAGE; renderCatalog(); }
   function filterCat(cat,el){
-    activeCat=cat; catShown=CAT_PAGE;
+    activeCat=cat; catShown=CAT_PAGE; openCard=null;
     document.querySelectorAll('.catchip').forEach(c=>c.classList.remove('active'));
     if(el)el.classList.add('active');
     renderCatalog();
@@ -1926,13 +1956,22 @@
     g.innerHTML=items.slice(0,catShown).map(({k,i})=>{
         const it=INTRO[k], c=CAT[it.cat];
         const badge=it.badge?`<span class="cbadge">${it.badge}</span>`:'';
-        return `<div class="ccard" style="--acc:${c.c}">
+        const learn=it.learn.map(l=>`<li>${l}</li>`).join('');
+        return `<div class="ccard${openCard===i?' open':''}" data-i="${i}" style="--acc:${c.c}" onclick="toggleCard(${i},event)">
           <div class="cthumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg>${badge}<span class="cfree">Intro gratis</span></div>
           <div class="cbody">
             <span class="ccat" style="color:${c.c}">${c.l}</span>
             <h3>${k}</h3>
             <p class="clead">${it.lead}</p>
             <div class="cmeta2">${it.level} · Intro ${it.dur}</div>
+            <button type="button" class="ctoggle" aria-expanded="${openCard===i?'true':'false'}"><span class="t-o">Lihat ringkasan</span><span class="t-c">Tutup ringkasan</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="cdrop"><div class="cdrop-in">
+              <p>${it.lead} Kelas ini cocok untuk ${CAT_FOR[it.cat]||'peserta dari berbagai bidang'}.</p>
+              <b>Yang akan dipelajari</b>
+              <ul>${learn}</ul>
+              <div class="cfmt"><span>Kelas online</span><span>Bootcamp</span><span>In-house</span></div>
+              <button type="button" class="clink" onclick="startPeserta(${i})">Daftar kelas ini →</button>
+            </div></div>
           </div>
           <div class="cfoot">
             <div class="cprice"><b>${it.price?'Rp '+it.price:'Tanya biaya'}</b><small>pertemuan 1 gratis</small></div>
